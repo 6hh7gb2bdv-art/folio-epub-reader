@@ -264,3 +264,66 @@ button, input, textarea, select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* End-of-book reading sheet */
+.ef-endcap {
+  margin: 0;
+  padding: 22px 18px 26px 68px;
+  border: 0;
+  border-bottom: 1px solid var(--ef-border);
+  border-radius: 0;
+  background: #050505;
+}
+.ef-endcap-kicker {
+  color: var(--ef-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.ef-endcap h2 {
+  margin: 8px 0 6px;
+  color: #e7e9ea;
+  font-size: 23px;
+  letter-spacing: -.035em;
+}
+.ef-endcap-intro { margin: 0 0 18px; color: #71767b; font-size: 12px; line-height: 1.5; }
+.ef-note-form { display: grid; gap: 13px; border-top: 0; padding-top: 0; }
+.ef-note-field { display: grid; gap: 6px; }
+.ef-note-field label { color: #aab0b6; font-size: 11px; font-weight: 600; }
+.ef-note-field textarea, .ef-note-field input, .ef-note-field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #2f3336;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #080808;
+  color: #e7e9ea;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  outline: none;
+  resize: vertical;
+}
+.ef-note-field textarea { min-height: 78px; }
+.ef-note-field textarea:focus, .ef-note-field input:focus, .ef-note-field select:focus { border-color: var(--ef-accent); }
+.ef-note-save {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ef-accent);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ef-note-saved { min-height: 14px; color: #8b9298; font-size: 11px; }
+.ef-endcap-count { margin-top: 13px; color: #71767b; font-size: 10px; }
+.ef-saved-note-line { margin: 10px 0; }
+.ef-saved-note-line b { display: block; color: #71767b; font-size: 10px; font-weight: 600; }
+.ef-saved-note-line p { margin: 4px 0 0; color: #e7e9ea; font-size: 13px; line-height: 1.5; }
+@media (max-width: 420px) {
+  .ef-endcap { padding-left: 18px; }
+  .ef-post-body, .ef-post-actions { margin-left: 48px; }
+  .ef-post-head { grid-template-columns: 38px minmax(0,1fr) auto; gap: 0 9px; }
+}
