@@ -462,3 +462,24 @@ button, input, textarea, select { font: inherit; }
   .ef-post-actions { gap: 8px; }
   .ef-action { min-width: 0; gap: 5px; font-size: 10.5px; }
 }
+
+.ef-footnotes {
+  margin: 0 0 14px;
+  padding: 10px 0 0;
+  border-top: 1px solid #25292d;
+  color: #8b9299;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ef-footnotes-title {
+  margin-bottom: 5px;
+  color: #71767b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.ef-footnotes ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.ef-footnotes li { padding-left: 3px; }
