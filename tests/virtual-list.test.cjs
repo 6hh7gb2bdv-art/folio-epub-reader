@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { HeightIndex } = require("../virtual-list.js");
+const { HeightIndex } = require("./load-height-index.cjs");
 
 test("empty index is safe", () => {
   const index = new HeightIndex(0, () => 180);
