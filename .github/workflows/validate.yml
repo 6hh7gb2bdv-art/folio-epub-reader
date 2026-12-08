@@ -22,8 +22,10 @@ jobs:
           node --check worker.js
           node --check app.js
           node --check virtual-list.js
+          node --check sentence-splitter.js
           node --check public/app.js
           node --check public/virtual-list.js
+          node --check public/sentence-splitter.js
           npm test
       - name: Verify published assets match source
         run: |
@@ -31,5 +33,6 @@ jobs:
           cmp styles.css public/styles.css
           cmp app.js public/app.js
           cmp virtual-list.js public/virtual-list.js
+          cmp sentence-splitter.js public/sentence-splitter.js
       - name: Validate Cloudflare configuration
         run: npx wrangler deploy --dry-run
