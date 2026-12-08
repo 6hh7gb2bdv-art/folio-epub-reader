@@ -327,3 +327,138 @@ button, input, textarea, select { font: inherit; }
   .ef-post-body, .ef-post-actions { margin-left: 48px; }
   .ef-post-head { grid-template-columns: 38px minmax(0,1fr) auto; gap: 0 9px; }
 }
+
+
+/* Reading flow: clean text-first layout, no repeated book chrome */
+#ef-view-feed.ef-book-loaded .ef-feed-status { display: none !important; }
+#ef-view-feed.ef-book-loaded .ef-virtual-scroll { height: 100%; }
+.ef-virtual-scroll,
+.ef-window { overflow-anchor: none; }
+.ef-virtual-scroll { scroll-behavior: auto; }
+.ef-window {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 18px;
+}
+.ef-post {
+  width: 100%;
+  flex: none;
+  padding: 16px 18px 12px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #2f3336;
+  border-radius: 0;
+  background: #000;
+  contain: layout style paint;
+  overflow-wrap: anywhere;
+}
+.ef-post-head {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+.ef-post-head::before { content: none !important; display: none !important; }
+.ef-chapter-marker {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  color: #71767b;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .11em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.ef-post-body {
+  max-width: 72ch;
+  margin: 0 0 14px;
+  color: #e7e9ea;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -.012em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ef-post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ef-action {
+  min-width: 64px;
+  min-height: 36px;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #71767b;
+  font-size: 11px;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.ef-action-symbol { font-size: 17px; }
+.ef-action:active { color: #1d9bf0; background: transparent; }
+.ef-action-liked { color: #f91880; }
+.ef-action-highlighted { color: #1d9bf0; }
+.ef-highlight {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: rgba(29,155,240,.42);
+  color: #fff;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ef-top-meta {
+  min-width: 42px;
+  color: #71767b;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ef-progress-track { background: #202327; }
+.ef-progress-bar { background: #1d9bf0; }
+.ef-endcap {
+  margin: 0;
+  padding: 24px 18px 32px;
+  border: 0;
+  border-bottom: 1px solid #2f3336;
+  border-radius: 0;
+  background: #050505;
+}
+.ef-endcap h2 { font-size: 22px; }
+.ef-endcap-intro { max-width: 65ch; }
+.ef-selection-menu {
+  z-index: 60;
+  max-width: calc(100vw - 16px);
+  border: 1px solid #2f3336;
+  border-radius: 10px;
+  background: #16181c;
+  box-shadow: 0 8px 28px #000b;
+}
+.ef-selection-menu button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #1d9bf0;
+  color: #fff;
+}
+@media (max-width: 420px) {
+  .ef-post { padding: 15px 16px 11px; }
+  .ef-post-body { font-size: 16.5px; line-height: 1.64; }
+  .ef-post-actions { gap: 8px; }
+  .ef-action { min-width: 0; gap: 5px; font-size: 10.5px; }
+}
