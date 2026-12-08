@@ -59,7 +59,8 @@
       if (targetText && !notes.some(note => note.id === targetId || note.text === targetText)) {
         notes.push({ id: targetId || `note-${notes.length + 1}`, text: targetText });
       }
-      node.remove();
+      const marker = window.FolioParagraphs.markerText(node);
+      node.replaceWith(clone.ownerDocument.createTextNode(marker));
     }
     return { text: cleanText(clone.textContent || ""), notes };
   }
