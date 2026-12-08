@@ -62,7 +62,13 @@ function renderWindow(force=false){
   const first=Math.max(0,findIndexAtOffset(scrollTop)-WINDOW_OVERSCAN);
   const visible=Math.max(WINDOW_SIZE,Math.ceil(scroller.clientHeight/260)+WINDOW_OVERSCAN*2);
   const last=Math.min(state.cards.length,first+visible);
-  if(!force&&first===state.startIndex&&last===state.endIndex)return;
+  if(!force&&first===state.startIndex&&last===state.endIndex){
+    state.currentIndex=findIndexAtOffset(scrollTop);
+    const sameProgress=Math.min(100,Math.round((state.currentIndex+1)/state.cards.length*100));
+    $("ef-progress").style.width=`${sameProgress}%`;
+    $("ef-top-meta").textContent=state.book?`${sameProgress}%`:"Aucun livre";
+    return;
+  }
 
   const oldRendered=state.rendered;
   const next=new Map();
@@ -163,6 +169,8 @@ async function saveSelection(){
     state.cards=book.cards;
     state.currentIndex=0;
     state.heightIndex=null;
+    if(state.resizeObserver){for(const node of state.rendered.values())state.resizeObserver.unobserve(node)}
+    $("ef-window").replaceChildren();
     state.startIndex=0;
     state.endIndex=0;
     state.rendered.clear();
@@ -310,6 +318,7 @@ function bindEvents(){
 
   state.lastViewportWidth=scroller.clientWidth;
   window.addEventListener("resize",()=>{
+    if(!state.heightIndex||!state.cards.length)return;
     const width=scroller.clientWidth;
     if(Math.abs(width-state.lastViewportWidth)<2)return;
     const oldIndex=findIndexAtOffset(scroller.scrollTop);
