@@ -213,7 +213,11 @@ async function restore(){
   $("ef-feed-status").hidden=true;
   createHeightIndex();
   const offset=Math.max(0,Number(state.book.currentOffset)||0);
-  $("ef-virtual-scroll").scrollTop=sumHeights(0,state.currentIndex)+Math.min(offset,heightAt(state.currentIndex)*0.95);
+  const targetTop=sumHeights(0,state.currentIndex)+Math.min(offset,heightAt(state.currentIndex)*0.95);
+  const scroller=$("ef-virtual-scroll");
+  scroller.scrollTop=0;
+  renderWindow(true);
+  scroller.scrollTop=targetTop;
   renderWindow(true);
 }
 function bindEvents(){
