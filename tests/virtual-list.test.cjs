@@ -28,7 +28,7 @@ test("height updates preserve prefix totals and index lookup", () => {
   const index = new HeightIndex(4, () => 100);
   assert.equal(index.set(0, 130), 30);
   assert.equal(index.set(2, 70), -30);
-  assert.equal(index.total(), 370);
+  assert.equal(index.total(), 400);
   assert.equal(index.prefix(2), 230);
   assert.equal(index.lowerBound(229), 1);
   assert.equal(index.lowerBound(230), 2);
