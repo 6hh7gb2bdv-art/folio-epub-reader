@@ -6,4 +6,9 @@ const vm = require("node:vm");
 const source = fs.readFileSync(path.join(__dirname, "..", "sentence-splitter.js"), "utf8");
 const sandbox = { module: { exports: {} }, globalThis: {} };
 vm.runInNewContext(source, sandbox, { filename: "sentence-splitter.js" });
-module.exports = sandbox.module.exports;
+const browserApi = sandbox.module.exports;
+module.exports = {
+  split(...args) {
+    return Array.from(browserApi.split(...args));
+  }
+};
