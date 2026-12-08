@@ -9,13 +9,31 @@
     const source = String(text || "").replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").trim();
     if (!source) return [];
 
+    let segments;
     if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
       const segmenter = new Intl.Segmenter(locale, { granularity: "sentence" });
-      return Array.from(segmenter.segment(source), item => item.segment.trim()).filter(Boolean);
+      segments = Array.from(segmenter.segment(source), item => item.segment.trim()).filter(Boolean);
+    } else {
+      segments = source.match(/[^.!?…]+(?:[.!?…]+[»”’"'’')\]]*)?/gu) || [source];
     }
 
-    const matches = source.match(/[^.!?…]+(?:[.!?…]+[»”’"'’')\]]*)?/gu) || [source];
-    return matches.map(sentence => sentence.trim()).filter(Boolean);
+    const refined = [];
+    for (const segment of segments) {
+      const parts = segment.split(/(?<=…)\s+(?=[«“"'(\[]|\p{Lu})/u);
+      for (const part of parts) {
+        const value = part.trim();
+        if (!value) continue;
+        const closing = value.match(/^([»”’"')\]]+)\s*(.*)$/u);
+        if (closing && refined.length) {
+          refined[refined.length - 1] += closing[1];
+          if (closing[2]) refined.push(closing[2].trim());
+        } else {
+          refined.push(value);
+        }
+      }
+    }
+
+    return refined.filter(Boolean);
   }
 
   return { split };
