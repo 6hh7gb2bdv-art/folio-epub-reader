@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { markerText, shouldJoin, mergeFragments } = require("./load-epub-paragraphs.cjs");
+const { markerText, shouldJoin, mergeFragments, contentKind } = require("./load-epub-paragraphs.cjs");
 
 test("keeps numeric EPUB footnote markers visible as (1)", () => {
   assert.equal(markerText({textContent:"1"}), "(1)");
@@ -43,4 +43,25 @@ test("retains and de-duplicates footnotes while merging fragments", () => {
     {text:"et continue.",chapter:"A",kind:"p",notes:[{id:"n1",text:"Note 1"},{id:"n2",text:"Note 2"}]}
   ]);
   assert.equal(merged[0].notes.length, 2);
+});
+
+function epubNode(localName, attributes = {}) {
+  return {
+    localName,
+    getAttribute(name) { return attributes[name] || ""; },
+    getAttributeNS(_namespace, name) { return attributes["epub:" + name] || ""; }
+  };
+}
+
+test("classifies heading levels into title, subtitle and section heading", () => {
+  assert.equal(contentKind(epubNode("h1")), "title");
+  assert.equal(contentKind(epubNode("h2")), "subtitle");
+  assert.equal(contentKind(epubNode("h3")), "section-title");
+  assert.equal(contentKind(epubNode("p")), "p");
+});
+
+test("recognizes EPUB subtitle and title semantics on paragraph elements", () => {
+  assert.equal(contentKind(epubNode("p", {"epub:type":"subtitle"})), "subtitle");
+  assert.equal(contentKind(epubNode("p", {class:"main-title"})), "title");
+  assert.equal(contentKind(epubNode("p", {role:"doc-subtitle"})), "subtitle");
 });
