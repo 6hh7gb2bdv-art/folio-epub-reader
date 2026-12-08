@@ -1,0 +1,27 @@
+name: Validate Folio
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Assemble static site
+        run: |
+          mkdir -p public
+          cp index.html styles.css app.js public/
+      - name: Validate JavaScript
+        run: node --check worker.js && node --check public/app.js
+      - name: Validate Cloudflare configuration
+        run: npx wrangler deploy --dry-run
