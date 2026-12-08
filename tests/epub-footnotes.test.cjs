@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { isNoteTarget, isReference } = require("../epub-footnotes.js");
+const { isNoteTarget, isReference } = require("./load-epub-footnotes.cjs");
 
 function node(attributes = {}) {
   return {
