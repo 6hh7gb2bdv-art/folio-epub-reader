@@ -25,7 +25,7 @@
         if (!value) continue;
         const closing = value.match(/^([»”’"')\]]+)\s*(.*)$/u);
         if (closing && refined.length) {
-          refined[refined.length - 1] += closing[1];
+          refined[refined.length - 1] += closing[1].startsWith("»") ? " " + closing[1] : closing[1];
           if (closing[2]) refined.push(closing[2].trim());
         } else {
           refined.push(value);
