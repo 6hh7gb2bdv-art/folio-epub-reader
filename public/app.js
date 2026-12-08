@@ -330,6 +330,7 @@ function bindEvents(){
     const offsetFraction=Math.max(0,Math.min(0.95,(scroller.scrollTop-state.heightIndex.prefix(oldIndex))/oldHeight));
     state.lastViewportWidth=width;
     createHeightIndex();
+    syncSpacers();
     scroller.scrollTop=state.heightIndex.prefix(oldIndex)+heightAt(oldIndex)*offsetFraction;
     renderWindow(true);
     scheduleProgressPersist();
