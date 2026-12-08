@@ -15,7 +15,7 @@
       : "";
     const role = node && node.getAttribute ? (node.getAttribute("role") || "") : "";
     const classes = node && node.getAttribute ? (node.getAttribute("class") || "") : "";
-    const semantic = `${type} ${role} ${classes}`.toLowerCase().split(/[\\s_-]+/u).filter(Boolean);
+    const semantic = `${type} ${role} ${classes}`.toLowerCase().split(/[\s_-]+/u).filter(Boolean);
     if (semantic.some(token => ["subtitle", "doc-subtitle"].includes(token))) return "subtitle";
     if (semantic.some(token => ["title", "doctitle", "main-title"].includes(token))) return "title";
     if (["h1"].includes(localName)) return "title";
