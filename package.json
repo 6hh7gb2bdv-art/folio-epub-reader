@@ -8,7 +8,7 @@
     "deploy": "wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply folio-epub-reader --local",
     "db:migrate:remote": "wrangler d1 migrations apply folio-epub-reader --remote",
-    "check": "node --check worker.js && node --check app.js && node --check virtual-list.js && node --check public/app.js && node --check public/virtual-list.js && npm test",
+    "check": "node --check worker.js && node --check app.js && node --check virtual-list.js && node --check sentence-splitter.js && node --check public/app.js && node --check public/virtual-list.js && node --check public/sentence-splitter.js && npm test",
     "test": "node --test tests/*.test.cjs"
   },
   "devDependencies": {
