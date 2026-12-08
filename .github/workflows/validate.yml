@@ -24,10 +24,12 @@ jobs:
           node --check virtual-list.js
           node --check sentence-splitter.js
           node --check epub-footnotes.js
+          node --check epub-paragraphs.js
           node --check public/app.js
           node --check public/virtual-list.js
           node --check public/sentence-splitter.js
           node --check public/epub-footnotes.js
+          node --check public/epub-paragraphs.js
           npm test
       - name: Verify published assets match source
         run: |
@@ -37,5 +39,6 @@ jobs:
           cmp virtual-list.js public/virtual-list.js
           cmp sentence-splitter.js public/sentence-splitter.js
           cmp epub-footnotes.js public/epub-footnotes.js
+          cmp epub-paragraphs.js public/epub-paragraphs.js
       - name: Validate Cloudflare configuration
         run: npx wrangler deploy --dry-run
