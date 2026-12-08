@@ -330,8 +330,8 @@ button, input, textarea, select { font: inherit; }
 
 
 /* Reading flow: clean text-first layout, no repeated book chrome */
-.ef-view-feed.ef-book-loaded .ef-feed-status { display: none !important; }
-.ef-view-feed.ef-book-loaded .ef-virtual-scroll { height: 100%; }
+#ef-view-feed.ef-book-loaded .ef-feed-status { display: none !important; }
+#ef-view-feed.ef-book-loaded .ef-virtual-scroll { height: 100%; }
 .ef-virtual-scroll,
 .ef-window { overflow-anchor: none; }
 .ef-virtual-scroll { scroll-behavior: auto; }
