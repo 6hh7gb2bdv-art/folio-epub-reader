@@ -483,3 +483,39 @@ button, input, textarea, select { font: inherit; }
   padding-left: 18px;
 }
 .ef-footnotes li { padding-left: 3px; }
+
+
+/* EPUB semantic hierarchy: titles, subtitles and section headings */
+.ef-post--title .ef-post-body{
+  margin-top:12px;
+  margin-bottom:14px;
+  padding-bottom:11px;
+  font-size:clamp(22px,6vw,27px);
+  line-height:1.28;
+  font-weight:700;
+  letter-spacing:-.025em;
+  text-decoration:underline;
+  text-decoration-color:var(--ef-accent);
+  text-decoration-thickness:1px;
+  text-underline-offset:7px;
+}
+.ef-post--subtitle .ef-post-body{
+  margin-top:10px;
+  margin-bottom:14px;
+  padding-left:13px;
+  border-left:2px solid var(--ef-accent);
+  color:#c5cbd1;
+  font-size:clamp(18px,4.8vw,21px);
+  line-height:1.38;
+  font-weight:600;
+}
+.ef-post--section-title .ef-post-body{
+  margin-top:9px;
+  margin-bottom:12px;
+  color:var(--ef-text);
+  font-size:15px;
+  line-height:1.35;
+  font-weight:700;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+}
