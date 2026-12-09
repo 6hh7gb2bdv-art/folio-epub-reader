@@ -3,10 +3,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { markerText, shouldJoin, mergeFragments, contentKind } = require("./load-epub-paragraphs.cjs");
 
-test("keeps numeric EPUB footnote markers visible as (1)", () => {
-  assert.equal(markerText({textContent:"1"}), "(1)");
-  assert.equal(markerText({textContent:" 2 "}), "(2)");
-  assert.equal(markerText({textContent:"1, 2"}), "(1,2)");
+test("keeps footnote markers visibly separated from the preceding word", () => {
+  assert.equal(markerText({textContent:"1"}), "\u202f(1)");
+  assert.equal(markerText({textContent:" 2 "}), "\u202f(2)");
+  assert.equal(markerText({textContent:"1, 2"}), "\u202f(1,2)");
 });
 
 test("joins broken paragraph fragments with a single space", () => {

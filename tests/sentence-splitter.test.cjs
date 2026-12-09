@@ -31,7 +31,15 @@ test("empty and whitespace-only input produces no passages", () => {
   assert.deepEqual(split("   "), []);
 });
 
-test("long paragraphs are preserved whole", () => {
+test("long paragraphs split only at sentence boundaries near the target size", () => {
   const paragraph = "Cette phrase reste entière. ".repeat(80).trim();
-  assert.deepEqual(split(paragraph), [paragraph]);
+  const chunks = split(paragraph);
+  assert.ok(chunks.length > 1);
+  assert.equal(chunks.join(" "), paragraph);
+  assert.ok(chunks.every(chunk => chunk.length <= 450));
+});
+
+test("an exceptionally long sentence is not cut in the middle", () => {
+  const sentence = "Un texte très long sans point ".repeat(30).trim();
+  assert.deepEqual(split(sentence), [sentence]);
 });
