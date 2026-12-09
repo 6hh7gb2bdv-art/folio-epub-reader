@@ -27,7 +27,7 @@
   function markerText(node) {
     const raw = String(node && node.textContent || "").replace(/\s+/gu, " ").trim();
     const number = raw.match(/\d+(?:\s*[,;–-]\s*\d+)*/u);
-    return number ? `(${number[0].replace(/\s+/gu, "")})` : (raw ? `(${raw})` : "(1)");
+    return number ? ` (${number[0].replace(/\s+/gu, "")})` : (raw ? ` (${raw})` : " (1)");
   }
 
   function shouldJoin(previous, next) {
