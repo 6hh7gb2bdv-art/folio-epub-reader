@@ -25,16 +25,11 @@ jobs:
         run: |
           rm -rf public
           mkdir -p public
-          cp index.html styles.css app.js virtual-list.js sentence-splitter.js epub-footnotes.js epub-paragraphs.js public/
+          cp index.html styles.css app.js virtual-list.js sentence-splitter.js epub-footnotes.js epub-paragraphs.js backup-format.js public/
       - name: Validate source and regression tests
         run: |
           node --check worker.js
-          node --check app.js
-          node --check virtual-list.js
-          node --check sentence-splitter.js
-          node --check epub-footnotes.js
-          node --check epub-paragraphs.js
-          npm test
+          npm run check
       - name: Deploy with GitHub Actions credentials
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
         run: npx wrangler deploy

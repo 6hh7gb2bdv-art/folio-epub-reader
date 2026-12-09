@@ -11,15 +11,16 @@ npm run dev
 
 ## Cloudflare
 
-Le projet utilise Cloudflare Workers pour servir les fichiers statiques et expose un point de santé (`/api/health`). D1 est déclaré comme liaison `DB`, avec un schéma versionné dans `migrations/`.
+Le Worker sert les fichiers statiques de `public/`. La lecture et les données de l’utilisateur restent locales dans IndexedDB; aucun compte ni base distante n’est requis. Les routes API ne sont pas activées.
 
-1. Créer une base D1 nommée `folio-epub-reader`.
-2. Remplacer `REPLACE_WITH_D1_DATABASE_ID` dans `wrangler.toml` par l'identifiant réel retourné par Wrangler.
-3. Créer le dossier `public/` et y placer `index.html`, `styles.css` et `app.js` (étape de packaging/deploy).
-4. Exécuter `npm run db:migrate:remote` puis `npm run deploy`.
+Avant publication, exécuter `npm install` puis `npm run check`. Le workflow GitHub reconstruit `public/` depuis les fichiers source, vérifie la suite de contrôles, puis déploie sur Cloudflare si les secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` sont configurés. Sans ces secrets, le workflow laisse le déploiement au build Git Cloudflare connecté.
 
-Ne jamais committer de jeton Cloudflare ni de secret. Authentification et synchronisation D1 ne sont pas encore activées : le Worker répond explicitement `501` aux routes `/api/*` non implémentées et la lecture locale continue de fonctionner indépendamment de D1.
+Pour un déploiement manuel, configurer Wrangler avec le compte Cloudflare voulu et lancer `npm run deploy`. Le workflow synchronise notamment `backup-format.js` dans `public/`; ne pas omettre ce script lors d’un packaging manuel.
 
-## État
+## Collection locale
 
-Fondation initiale importée. Prochaine étape : fiabiliser le packaging statique et les migrations, puis concevoir l'authentification et la synchronisation avec conflit/versionnage avant de persister des données personnelles côté serveur.
+Le lecteur conserve le livre actif et archive les ouvrages précédents dans la bibliothèque IndexedDB. La collection regroupe les livres, les passages aimés ou surlignés, les fiches de lecture et un espace « Mon parcours ». Les fiches restent modifiables depuis la collection après remplacement du livre actif. La recherche de passages porte sur leur texte, leur chapitre et leur ouvrage.
+
+Le profil présente les livres terminés et en cours, les passages gardés, les fiches, les auteurs et le temps indicatif mesuré pendant les sessions actives du lecteur. Les accomplissements sont attribués une seule fois et stockés localement. Les sessions sont suspendues lorsque l’application passe en arrière-plan.
+
+Les sauvegardes JSON exportent les livres, passages, fiches, sessions et accomplissements. La restauration vérifie la version et les relations avant de remplacer les données locales. L’activité mensuelle est calculée depuis les sessions et événements enregistrés. La synchronisation serveur et les comptes restent hors périmètre.

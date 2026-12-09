@@ -20,17 +20,7 @@ jobs:
       - name: Validate JavaScript and regression tests
         run: |
           node --check worker.js
-          node --check app.js
-          node --check virtual-list.js
-          node --check sentence-splitter.js
-          node --check epub-footnotes.js
-          node --check epub-paragraphs.js
-          node --check public/app.js
-          node --check public/virtual-list.js
-          node --check public/sentence-splitter.js
-          node --check public/epub-footnotes.js
-          node --check public/epub-paragraphs.js
-          npm test
+          npm run check
       - name: Verify published assets match source
         run: |
           cmp index.html public/index.html
@@ -40,5 +30,6 @@ jobs:
           cmp sentence-splitter.js public/sentence-splitter.js
           cmp epub-footnotes.js public/epub-footnotes.js
           cmp epub-paragraphs.js public/epub-paragraphs.js
+          cmp backup-format.js public/backup-format.js
       - name: Validate Cloudflare configuration
         run: npx wrangler deploy --dry-run
