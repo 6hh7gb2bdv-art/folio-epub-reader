@@ -577,3 +577,36 @@ button, input, textarea, select { font: inherit; }
 .ef-passage-tools .ef-search{flex:1;min-width:0;width:auto;margin:0}
 @media(max-width:360px){.ef-passage-tools{gap:5px;padding-inline:8px}.ef-passage-tools .ef-select{max-width:118px;padding-inline:7px;font-size:10px}}
 .ef-footnotes li{margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+
+/* UI cleanup — flat collection tabs and uninterrupted reading flow */
+.ef-collection-tab,
+.ef-collection-tab-active {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ef-collection-tab {
+  position: relative;
+  color: #8b9299;
+}
+
+.ef-collection-tab-active {
+  color: #1d9bf0 !important;
+}
+
+.ef-collection-tab-active::after {
+  content: "";
+  position: absolute;
+  right: 24%;
+  bottom: -8px;
+  left: 24%;
+  height: 2px;
+  border-radius: 2px;
+  background: #1d9bf0;
+}
+
+#ef-view-feed .ef-post {
+  border-bottom: 0 !important;
+}
